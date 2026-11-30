@@ -117,27 +117,54 @@
                 url('hero-new-year.jpg') right center / cover no-repeat !important;
             z-index: 1;
         }
-        /* Еловые веточки в уголках баннера и новогоднего блока */
-        .ny-pine-corner {
+        /* Обертка главного баннера для веток и снега без обрезки по краям */
+        .hero-slider-wrap {
+            position: relative;
+            margin: 26px 0 28px;
+        }
+        .hero-slider-wrap .hero-slider {
+            margin: 0;
+        }
+        /* Высокая специфичность, чтобы перекрыть базовый .hero и гарантированно отвести текст от левой ветки */
+        .hero-slider .hero.hero-slide--newyear {
+            padding: 32px 34px 26px 108px;
+        }
+
+        /* Реалистичные еловые ветки на внешних углах рамок (текст и кнопки не перекрываются) */
+        .ny-branch {
             position: absolute;
             pointer-events: none;
-            z-index: 3;
-            opacity: 0.92;
-            filter: drop-shadow(0 4px 8px rgba(23, 59, 46, 0.16));
-        }
-        .ny-pine-corner--tl {
-            top: -8px;
-            left: -10px;
-            width: 120px;
+            user-select: none;
+            z-index: 15;
             height: auto;
+            filter: drop-shadow(0 6px 12px rgba(23, 59, 46, 0.18));
         }
-        .ny-pine-corner--tr {
-            top: -8px;
-            right: -10px;
+        .ny-branch--hero-left {
+            top: -30px;
+            left: -26px;
             width: 128px;
-            height: auto;
-            transform: scaleX(-1);
         }
+        .ny-branch--box-right {
+            top: -30px;
+            right: -22px;
+            width: 146px;
+        }
+
+        /* Реалистичные шапки снега с сосульками: лежат точно ПО ВЕРХНЕЙ ГРАНИ рамки */
+        .ny-snow-cap {
+            position: absolute;
+            top: 0;
+            height: auto;
+            pointer-events: none;
+            user-select: none;
+            z-index: 12;
+            filter: drop-shadow(0 2px 4px rgba(45, 70, 95, 0.14));
+            transform: translateY(-41%);
+        }
+        .ny-snow-cap--s1 { transform: translateY(-41%); }
+        .ny-snow-cap--s2 { transform: translateY(-41%); }
+        .ny-snow-cap--flip.ny-snow-cap--s1,
+        .ny-snow-cap--flip.ny-snow-cap--s2 { transform: translateY(-41%) scaleX(-1); }
 
         /* Верхняя плашка со счетчиком дней до Нового года */
         .newyear-countdown-bar {
@@ -204,11 +231,11 @@
             background: linear-gradient(135deg, #F3FAF6 0%, #FDFBF8 52%, #FCF4E6 100%);
             border: 2px solid rgba(36, 87, 67, 0.26);
             border-radius: 26px;
-            padding: 26px 22px 24px;
-            margin: 18px 0 32px;
+            padding: 30px 22px 24px;
+            margin: 28px 0 32px;
             box-shadow: 0 12px 32px rgba(23, 59, 46, 0.09), inset 0 3px 0 rgba(255, 255, 255, 0.9);
             position: relative;
-            overflow: hidden;
+            overflow: visible;
         }
         .newyear-featured-header {
             display: flex;
@@ -216,7 +243,8 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 22px;
+            padding-right: 132px;
             position: relative;
             z-index: 4;
         }
@@ -239,14 +267,32 @@
 
         @media (max-width: 860px) {
             body { background-attachment: scroll; }
+            .hero-slider-wrap { margin: 18px 0 24px; }
+            .hero-slider .hero.hero-slide--newyear {
+                padding: calc(min(64vw, 285px) + 14px) 18px 22px !important;
+            }
             .hero-slide--newyear::before {
                 inset: 0 0 auto 0 !important;
                 height: min(68vw, 300px) !important;
                 background: url('hero-new-year.jpg') 85% 20% / 145% auto no-repeat !important;
             }
-            .newyear-featured-box { padding: 18px 12px 16px; border-radius: 20px; }
+            .ny-branch--hero-left {
+                top: -16px;
+                left: -12px;
+                width: 96px;
+            }
+            .newyear-featured-box { padding: 24px 12px 16px; border-radius: 20px; }
+            .newyear-featured-header { padding-right: 0; margin-bottom: 18px; }
+            .newyear-featured-header > div { padding-right: 76px; }
             .newyear-all-btn { width: 100%; text-align: center; }
-            .ny-pine-corner--tl, .ny-pine-corner--tr { width: 84px; opacity: 0.78; }
+            .ny-branch--box-right {
+                top: -18px;
+                right: -10px;
+                width: 92px;
+            }
+            .ny-snow-cap--wide {
+                max-width: 36% !important;
+            }
         }
         @media (max-width: 959px) {
             .top-row {
@@ -601,6 +647,7 @@
 
         .card-img {
             position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+            border-radius: 19px 19px 0 0;
             background: #F4EFEA; cursor: zoom-in; display: flex; align-items: center; justify-content: center; font-size: 44px;
         }
         .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
@@ -1294,6 +1341,25 @@
             white-space: nowrap;
         }
         .search-link-btn:hover { background: var(--bg-pink); color: var(--berry-main); }
+
+        /* Аккуратная посадка снега с сосульками только на крупных рамках блоков */
+        .branch-showcase,
+        .reviews-banner,
+        .wedding-presentation,
+        .article-box,
+        .seo-info-box {
+            position: relative;
+            overflow: visible;
+        }
+        .reviews-banner {
+            padding-top: 22px;
+            margin-top: 18px;
+        }
+        .branch-showcase,
+        .wedding-presentation,
+        .seo-info-box {
+            margin-top: 22px;
+        }
     </style>
 </head>
 <body>
@@ -1378,25 +1444,12 @@
 
     <div class="menu-section" data-section="overview">
         <!-- СЛАЙДЕР HERO-БАННЕРА (2 СЛАЙДА ФИКСИРОВАННОГО РАЗМЕРА) -->
-        <div class="hero-slider" id="heroSlider">
+        <div class="hero-slider-wrap">
+            <img src="ny-branch-left.png" class="ny-branch ny-branch--hero-left" alt="" aria-hidden="true">
+            <img src="ny-snow-2.png" class="ny-snow-cap ny-snow-cap--s2 ny-snow-cap--wide" style="left: 44%; width: 132px;" alt="" aria-hidden="true">
+            <div class="hero-slider" id="heroSlider">
             <!-- Праздничный новогодний баннер -->
             <div class="hero hero-slide--newyear active">
-                <svg class="ny-pine-corner ny-pine-corner--tl" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M-6 8 C30 14, 72 28, 118 52" stroke="#1E4D3B" stroke-width="4" stroke-linecap="round"/>
-                <path d="M12 10 L4 34 M26 14 L14 42 M42 18 L28 48 M58 24 L42 54 M74 30 L58 60 M90 38 L74 66 M106 46 L94 70" stroke="#245743" stroke-width="3" stroke-linecap="round"/>
-                <path d="M18 12 L34 2 M36 16 L56 6 M54 22 L76 12 M72 29 L96 20 M90 37 L114 30 M106 46 L128 42" stroke="#2D6B52" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M-4 28 C18 42, 42 64, 62 94" stroke="#1A4233" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M10 38 L-2 58 M24 50 L8 72 M38 64 L22 86 M50 78 L36 98" stroke="#245743" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M16 42 L34 38 M30 56 L50 54 M44 70 L64 70" stroke="#31755A" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="44" cy="28" r="5" fill="#D6AD42"/>
-                <circle cx="42.5" cy="26.5" r="1.5" fill="#FFF7D6"/>
-                <circle cx="80" cy="40" r="4.2" fill="#9E3B81"/>
-                <circle cx="78.8" cy="38.8" r="1.3" fill="#FFD9EE"/>
-                <circle cx="28" cy="56" r="4" fill="#D6AD42"/>
-                <circle cx="62" cy="20" r="2.2" fill="#FFFFFF" opacity="0.9"/>
-                <circle cx="96" cy="34" r="2" fill="#FFFFFF" opacity="0.85"/>
-                <circle cx="38" cy="72" r="2.2" fill="#FFFFFF" opacity="0.85"/>
-            </svg>
                 <div class="hero-content">
                     <div class="hero-eyebrow">🎄 Новогодняя коллекция 2027</div>
                     <h2>Создайте волшебное настроение за новогодним столом</h2>
@@ -1413,28 +1466,15 @@
                 </div>
             </div>
         </div>
+        </div>
 <!-- СЕКЦИЯ: СВЕЖИЕ НОВОСТИ И СТОРИС ИЗ ВК -->
         <h3 class="section-heading" style="margin-top: 10px;">✨ Свежие новости и новинки</h3>
         <p class="section-sub" style="margin-bottom: 10px;">Нажмите на кружочек, чтобы посмотреть свежие публикации из нашего сообщества ВКонтакте</p>
         <div class="stories-bar" id="vkStoriesBar"></div>
         <!-- ВЫДЕЛЕННАЯ ГРУППА НОВОГОДНИХ ТОРТОВ -->
         <div class="newyear-featured-box">
-            <svg class="ny-pine-corner ny-pine-corner--tr" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M-6 8 C30 14, 72 28, 118 52" stroke="#1E4D3B" stroke-width="4" stroke-linecap="round"/>
-                <path d="M12 10 L4 34 M26 14 L14 42 M42 18 L28 48 M58 24 L42 54 M74 30 L58 60 M90 38 L74 66 M106 46 L94 70" stroke="#245743" stroke-width="3" stroke-linecap="round"/>
-                <path d="M18 12 L34 2 M36 16 L56 6 M54 22 L76 12 M72 29 L96 20 M90 37 L114 30 M106 46 L128 42" stroke="#2D6B52" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M-4 28 C18 42, 42 64, 62 94" stroke="#1A4233" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M10 38 L-2 58 M24 50 L8 72 M38 64 L22 86 M50 78 L36 98" stroke="#245743" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M16 42 L34 38 M30 56 L50 54 M44 70 L64 70" stroke="#31755A" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="44" cy="28" r="5" fill="#D6AD42"/>
-                <circle cx="42.5" cy="26.5" r="1.5" fill="#FFF7D6"/>
-                <circle cx="80" cy="40" r="4.2" fill="#9E3B81"/>
-                <circle cx="78.8" cy="38.8" r="1.3" fill="#FFD9EE"/>
-                <circle cx="28" cy="56" r="4" fill="#D6AD42"/>
-                <circle cx="62" cy="20" r="2.2" fill="#FFFFFF" opacity="0.9"/>
-                <circle cx="96" cy="34" r="2" fill="#FFFFFF" opacity="0.85"/>
-                <circle cx="38" cy="72" r="2.2" fill="#FFFFFF" opacity="0.85"/>
-            </svg>
+            <img src="ny-branch-right.png" class="ny-branch ny-branch--box-right" alt="" aria-hidden="true">
+            <img src="ny-snow-2.png" class="ny-snow-cap ny-snow-cap--s2 ny-snow-cap--wide" style="left: 43%; width: 134px;" alt="" aria-hidden="true">
             <div class="newyear-featured-header">
                 <div>
                     <h3 class="section-heading">🎄 Лучшие новогодние торты</h3>
@@ -3490,7 +3530,7 @@
     </div>
 
     <!-- СЕО-ТЕКСТ О КОНДИТЕРСКОЙ В САМОМ НИЗУ ГЛАВНОЙ -->
-    <div class="menu-section" data-section="overview" style="background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 22px; padding: 24px 28px; margin-top: 28px; box-shadow: var(--shadow);">
+    <div class="menu-section seo-info-box" data-section="overview" style="background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 22px; padding: 24px 28px; margin-top: 28px; box-shadow: var(--shadow);">
         <h2 style="font-size: 19px; font-weight: 800; color: var(--plum-dark); margin-bottom: 12px;">
             Кондитерская-студия «Счастье в мелочах» — торты и десерты в Новороссийске
         </h2>
@@ -5096,6 +5136,72 @@
         }
         window.requestAnimationFrame(draw);
     })();
+
+
+    // Деликатные сугробы с сосульками только на крупных рамках блоков (без отдельных фото и карточек)
+    var NY_SNOW_IMAGES = [
+        { src: 'ny-snow-1.png', cls: 'ny-snow-cap--s1' },
+        { src: 'ny-snow-2.png', cls: 'ny-snow-cap--s2' }
+    ];
+
+    function addSnowCapEl(container, imgIdx, posProp, posVal, widthPx, flip) {
+        var meta = NY_SNOW_IMAGES[imgIdx % NY_SNOW_IMAGES.length];
+        var img = document.createElement('img');
+        img.src = meta.src;
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        img.loading = 'lazy';
+        img.className = 'ny-snow-cap ny-snow-cap--wide ' + meta.cls + (flip ? ' ny-snow-cap--flip' : '');
+        img.style[posProp] = posVal;
+        img.style.width = widthPx + 'px';
+        container.appendChild(img);
+    }
+
+    function applySnowToFrames(rootEl) {
+        var scope = rootEl || document;
+
+        // 1. Баннер отзывов: сугроб строго в пустой центральной зоне между рейтингом и кнопкой
+        var revBanners = scope.querySelectorAll('.reviews-banner');
+        for (var rb = 0; rb < revBanners.length; rb++) {
+            var rEl = revBanners[rb];
+            if (rEl.getAttribute('data-snow-added') === '1') continue;
+            rEl.setAttribute('data-snow-added', '1');
+            addSnowCapEl(rEl, 1, 'left', '52%', 134, false);
+        }
+
+        // 2. Рамка блока адресов и магазинов: над пустым пространством
+        var brBoxes = scope.querySelectorAll('.branch-showcase');
+        for (var bb = 0; bb < brBoxes.length; bb++) {
+            var bEl = brBoxes[bb];
+            if (bEl.getAttribute('data-snow-added') === '1') continue;
+            bEl.setAttribute('data-snow-added', '1');
+            addSnowCapEl(bEl, 1, 'left', '34%', 128, true);
+            addSnowCapEl(bEl, 0, 'right', '7%', 78, false);
+        }
+
+        // 3. Рамка свадебной витрины
+        var wedBoxes = scope.querySelectorAll('.wedding-presentation');
+        for (var wb = 0; wb < wedBoxes.length; wb++) {
+            var wEl = wedBoxes[wb];
+            if (wEl.getAttribute('data-snow-added') === '1') continue;
+            wEl.setAttribute('data-snow-added', '1');
+            addSnowCapEl(wEl, 1, 'left', '14%', 130, false);
+            addSnowCapEl(wEl, 0, 'right', '14%', 80, true);
+        }
+
+        // 4. Рамка нижнего информационного блока и страниц статей: справа сверху (заголовок слева свободен)
+        var textBoxes = scope.querySelectorAll('.seo-info-box, .article-box');
+        for (var tb = 0; tb < textBoxes.length; tb++) {
+            var tEl = textBoxes[tb];
+            if (tEl.getAttribute('data-snow-added') === '1') continue;
+            tEl.setAttribute('data-snow-added', '1');
+            addSnowCapEl(tEl, 1, 'right', '10%', 132, false);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        applySnowToFrames(document);
+    });
 
     // === ПОИСК ПО САЙТУ И ПРЯМЫЕ ССЫЛКИ НА КАТЕГОРИИ ===
     function copyDirectLink(hashPart) {
