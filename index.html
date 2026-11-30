@@ -66,8 +66,8 @@
         body {
             background-color: var(--bg-cream);
             background-image: 
-                linear-gradient(180deg, rgba(250, 247, 245, 0.84) 0%, rgba(249, 241, 245, 0.78) 50%, rgba(250, 247, 245, 0.88) 100%),
-                url('bg-mothers-day.jpg');
+                linear-gradient(180deg, rgba(250, 248, 246, 0.85) 0%, rgba(244, 248, 252, 0.80) 50%, rgba(250, 247, 245, 0.88) 100%),
+                url('bg-new-year.jpg');
             background-size: cover;
             background-position: center top;
             background-attachment: fixed;
@@ -77,36 +77,71 @@
             overflow-x: hidden;
         }
 
-        /* Гармоничные цветочные акценты и стили ко Дню матери */
+        /* Деликатный падающий снег поверх фона (не мешает нажатиям) */
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 95;
+        }
+
+        /* Гармоничные зимние акценты и новогодние стили */
         .section-heading::after {
-            content: "🌸";
-            font-size: 16px;
-            opacity: 0.75;
+            content: "❄️";
+            font-size: 15px;
+            opacity: 0.65;
             margin-left: 4px;
         }
-        .tab-btn--mothers {
-            background: linear-gradient(135deg, #FFF0F6 0%, #F9E2EE 100%) !important;
-            border: 1.5px solid var(--berry-main) !important;
-            color: var(--plum-dark) !important;
-            box-shadow: 0 4px 12px rgba(158, 59, 129, 0.15);
+        .tab-btn--newyear {
+            background: linear-gradient(135deg, #EEF7F2 0%, #DFEFE7 100%) !important;
+            border: 1.5px solid #245743 !important;
+            color: #173B2E !important;
+            box-shadow: 0 4px 12px rgba(36, 87, 67, 0.14);
         }
-        .tab-btn--mothers:hover, .tab-btn--mothers.active {
-            background: linear-gradient(135deg, var(--berry-main) 0%, var(--plum-dark) 100%) !important;
+        .tab-btn--newyear:hover, .tab-btn--newyear.active {
+            background: linear-gradient(135deg, #1E4D3B 0%, #2C6E54 60%, var(--plum-dark) 100%) !important;
             color: #FFFFFF !important;
+            border-color: #1E4D3B !important;
         }
-        .hero-slide--mothers::before {
+        .hero-slide--newyear {
+            background-color: #F6F9F7;
+        }
+        .hero-slide--newyear::before {
             content: "";
             position: absolute;
             inset: 0;
             background: 
-                linear-gradient(90deg, #FDF6F9 0%, rgba(253, 246, 249, 0.94) 45%, rgba(253, 246, 249, 0.15) 75%, transparent 100%),
-                url('hero-mothers-day.jpg') right center / cover no-repeat !important;
+                linear-gradient(90deg, #FBF9F6 0%, rgba(251, 249, 246, 0.94) 45%, rgba(251, 249, 246, 0.18) 76%, transparent 100%),
+                url('hero-new-year.jpg') right center / cover no-repeat !important;
             z-index: 1;
         }
+        /* Еловые веточки в уголках баннера и новогоднего блока */
+        .ny-pine-corner {
+            position: absolute;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.92;
+            filter: drop-shadow(0 4px 8px rgba(23, 59, 46, 0.16));
+        }
+        .ny-pine-corner--tl {
+            top: -8px;
+            left: -10px;
+            width: 120px;
+            height: auto;
+        }
+        .ny-pine-corner--tr {
+            top: -8px;
+            right: -10px;
+            width: 128px;
+            height: auto;
+            transform: scaleX(-1);
+        }
 
-        /* Верхняя плашка со счетчиком дней до Дня матери */
-        .mothers-countdown-bar {
-            background: linear-gradient(90deg, var(--plum-dark) 0%, var(--berry-main) 50%, var(--plum-dark) 100%);
+        /* Верхняя плашка со счетчиком дней до Нового года */
+        .newyear-countdown-bar {
+            background: linear-gradient(90deg, #173B2E 0%, #245743 45%, #4A154B 100%);
             color: #FFFFFF;
             padding: 8px 16px;
             font-size: 13px;
@@ -117,54 +152,78 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1.5px solid rgba(214, 173, 66, 0.45);
+            position: relative;
+            z-index: 105;
         }
         .countdown-Days-badge {
-            background: #FFFFFF;
-            color: var(--berry-main);
+            background: linear-gradient(135deg, #FFFFFF 0%, #FBF5E6 100%);
+            color: #173B2E;
             font-weight: 800;
             padding: 3px 12px;
             border-radius: 99px;
             font-size: 13px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
             white-space: nowrap;
         }
         .countdown-link-btn {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.16);
             color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            padding: 3px 11px;
+            border: 1px solid rgba(255, 232, 168, 0.6);
+            padding: 3px 12px;
             border-radius: 99px;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.2s, transform 0.15s;
             white-space: nowrap;
         }
-        .countdown-link-btn:hover { background: rgba(255, 255, 255, 0.35); }
+        .countdown-link-btn:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
 
-        /* Выделенная группа товаров ко Дню матери */
-        .mothers-featured-box {
-            background: linear-gradient(135deg, #FFF5F9 0%, #FDF8F5 50%, #F9E5F0 100%);
-            border: 2px solid var(--berry-light);
-            border-radius: 26px;
-            padding: 24px 22px;
-            margin: 18px 0 32px;
-            box-shadow: 0 12px 32px rgba(158, 59, 129, 0.10);
-            position: relative;
+        /* Тонкая деликатная гирлянда из теплых огоньков под верхней плашкой */
+        .ny-garland-strip {
+            height: 6px;
+            width: 100%;
+            background:
+                radial-gradient(circle at 12px 3px, #F6D273 2px, transparent 3px),
+                radial-gradient(circle at 38px 3px, #E89CC8 2px, transparent 3px),
+                radial-gradient(circle at 64px 3px, #A9E0C9 2px, transparent 3px),
+                radial-gradient(circle at 90px 3px, #FFFFFF 2px, transparent 3px);
+            background-size: 104px 6px;
+            background-color: rgba(23, 59, 46, 0.08);
+            opacity: 0.9;
+            animation: nyTwinkle 3.2s ease-in-out infinite alternate;
         }
-        .mothers-featured-header {
+        @keyframes nyTwinkle {
+            0% { opacity: 0.65; }
+            100% { opacity: 1; }
+        }
+
+        /* Выделенная группа новогодних товаров на главной */
+        .newyear-featured-box {
+            background: linear-gradient(135deg, #F3FAF6 0%, #FDFBF8 52%, #FCF4E6 100%);
+            border: 2px solid rgba(36, 87, 67, 0.26);
+            border-radius: 26px;
+            padding: 26px 22px 24px;
+            margin: 18px 0 32px;
+            box-shadow: 0 12px 32px rgba(23, 59, 46, 0.09), inset 0 3px 0 rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+        .newyear-featured-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
             margin-bottom: 16px;
+            position: relative;
+            z-index: 4;
         }
-        .mothers-featured-header .section-heading { margin: 0 0 4px 0; color: var(--plum-dark); }
-        .mothers-featured-header .section-sub { margin: 0; }
-        .mothers-all-btn {
-            background: var(--berry-main);
+        .newyear-featured-header .section-heading { margin: 0 0 4px 0; color: #173B2E; }
+        .newyear-featured-header .section-sub { margin: 0; }
+        .newyear-all-btn {
+            background: linear-gradient(135deg, #1E4D3B 0%, #2C6E54 100%);
             color: #FFFFFF;
             border: none;
             padding: 11px 20px;
@@ -172,27 +231,28 @@
             font-size: 13.5px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(158, 59, 129, 0.25);
+            box-shadow: 0 4px 14px rgba(30, 77, 59, 0.26);
             transition: transform 0.15s, background 0.2s;
             white-space: nowrap;
         }
-        .mothers-all-btn:hover { background: var(--plum-dark); transform: translateY(-1px); }
+        .newyear-all-btn:hover { background: var(--plum-dark); transform: translateY(-1px); }
 
         @media (max-width: 860px) {
             body { background-attachment: scroll; }
-            .hero-slide--mothers::before {
+            .hero-slide--newyear::before {
                 inset: 0 0 auto 0 !important;
                 height: min(68vw, 300px) !important;
-                background: url('hero-mothers-day.jpg') 90% 15% / 145% auto no-repeat !important;
+                background: url('hero-new-year.jpg') 85% 20% / 145% auto no-repeat !important;
             }
-            .mothers-featured-box { padding: 16px 12px; border-radius: 20px; }
-            .mothers-all-btn { width: 100%; text-align: center; }
+            .newyear-featured-box { padding: 18px 12px 16px; border-radius: 20px; }
+            .newyear-all-btn { width: 100%; text-align: center; }
+            .ny-pine-corner--tl, .ny-pine-corner--tr { width: 84px; opacity: 0.78; }
         }
         @media (max-width: 959px) {
             .top-row {
                 background: 
-                    linear-gradient(90deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.90) 55%, rgba(255, 255, 255, 0.68) 100%),
-                    url('bg-header-mothers-day.jpg') right center / cover no-repeat !important;
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.92) 55%, rgba(255, 255, 255, 0.68) 100%),
+                    url('bg-header-new-year.jpg') right center / cover no-repeat !important;
             }
         }
         body.photo-modal-open { overflow: hidden; }
@@ -205,8 +265,8 @@
 
         header {
             background: 
-                linear-gradient(90deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.90) 25%, rgba(255, 255, 255, 0.90) 72%, rgba(255, 255, 255, 0.60) 100%),
-                url('bg-header-mothers-day.jpg') center center / cover no-repeat;
+                linear-gradient(90deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.92) 25%, rgba(255, 255, 255, 0.92) 72%, rgba(255, 255, 255, 0.62) 100%),
+                url('bg-header-new-year.jpg') center center / cover no-repeat;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-soft);
@@ -1238,13 +1298,15 @@
 </head>
 <body>
 
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 <div class="toast-notification" id="toastBox"></div>
 
-<div class="mothers-countdown-bar" id="mothersCountdownBar">
-    <span>🌸 Приближается День матери! До праздника осталось:</span>
-    <span class="countdown-Days-badge" id="mothersDaysLeft">считаем дни...</span>
-    <button class="countdown-link-btn" onclick="openCustomSubgroup('sub_mothers_day')">Выбрать торт маме →</button>
+<div class="newyear-countdown-bar" id="newYearCountdownBar">
+    <span>🎄 Приближается Новый год! До праздника осталось:</span>
+    <span class="countdown-Days-badge" id="newYearDaysLeft">считаем дни...</span>
+    <button class="countdown-link-btn" onclick="openCustomSubgroup('sub_newyear')">Выбрать новогодний торт →</button>
 </div>
+<div class="ny-garland-strip" aria-hidden="true"></div>
 
 <header>
     <div class="container">
@@ -1287,7 +1349,7 @@
         <div class="tabs-wrapper">
             <div class="tabs" id="categoryTabs">
                 <button class="tab-btn active" onclick="filterMenu('all', this)">Все меню</button>
-                <button class="tab-btn tab-btn--mothers" onclick="var w=document.querySelector('.tabs-wrapper'); if(w) w.classList.remove('open'); openCustomSubgroup('sub_mothers_day');">🌸 Ко Дню Матери</button>
+                <button class="tab-btn tab-btn--newyear" onclick="var w=document.querySelector('.tabs-wrapper'); if(w) w.classList.remove('open'); openCustomSubgroup('sub_newyear');">🎄 Новый год</button>
                 <button class="tab-btn" onclick="var w=document.querySelector('.tabs-wrapper'); if(w) w.classList.remove('open'); openCustomCakeModal();">🎂 Торты на заказ</button>
                 <button class="tab-btn" onclick="filterMenu('custom', this)">🎨 Тематические торты</button>
                 <button class="tab-btn" onclick="filterMenu('whole_cakes', this)">🎂 Торты в наличии</button>
@@ -1317,20 +1379,36 @@
     <div class="menu-section" data-section="overview">
         <!-- СЛАЙДЕР HERO-БАННЕРА (2 СЛАЙДА ФИКСИРОВАННОГО РАЗМЕРА) -->
         <div class="hero-slider" id="heroSlider">
-            <!-- Праздничный баннер ко Дню матери -->
-            <div class="hero hero-slide--mothers active">
+            <!-- Праздничный новогодний баннер -->
+            <div class="hero hero-slide--newyear active">
+                <svg class="ny-pine-corner ny-pine-corner--tl" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M-6 8 C30 14, 72 28, 118 52" stroke="#1E4D3B" stroke-width="4" stroke-linecap="round"/>
+                <path d="M12 10 L4 34 M26 14 L14 42 M42 18 L28 48 M58 24 L42 54 M74 30 L58 60 M90 38 L74 66 M106 46 L94 70" stroke="#245743" stroke-width="3" stroke-linecap="round"/>
+                <path d="M18 12 L34 2 M36 16 L56 6 M54 22 L76 12 M72 29 L96 20 M90 37 L114 30 M106 46 L128 42" stroke="#2D6B52" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M-4 28 C18 42, 42 64, 62 94" stroke="#1A4233" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M10 38 L-2 58 M24 50 L8 72 M38 64 L22 86 M50 78 L36 98" stroke="#245743" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M16 42 L34 38 M30 56 L50 54 M44 70 L64 70" stroke="#31755A" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="44" cy="28" r="5" fill="#D6AD42"/>
+                <circle cx="42.5" cy="26.5" r="1.5" fill="#FFF7D6"/>
+                <circle cx="80" cy="40" r="4.2" fill="#9E3B81"/>
+                <circle cx="78.8" cy="38.8" r="1.3" fill="#FFD9EE"/>
+                <circle cx="28" cy="56" r="4" fill="#D6AD42"/>
+                <circle cx="62" cy="20" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+                <circle cx="96" cy="34" r="2" fill="#FFFFFF" opacity="0.85"/>
+                <circle cx="38" cy="72" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+            </svg>
                 <div class="hero-content">
-                    <div class="hero-eyebrow">🌸 Праздничная коллекция ко Дню матери</div>
-                    <h2>Скажите маме «Люблю» самым нежным десертом ручной работы</h2>
-                    <p>Трогательные праздничные торты с цветами и ягодами, воздушные меренговые рулеты и наборы моти. Выбирайте подарок для любимой мамы в наших кондитерских в Новороссийске!</p>
+                    <div class="hero-eyebrow">🎄 Новогодняя коллекция 2027</div>
+                    <h2>Создайте волшебное настроение за новогодним столом</h2>
+                    <p>Нарядные зимние торты, воздушные меренговые рулеты, подарочные биг-батончики и наборы моти ручной работы. Выбирайте сладкие подарки для близких в наших кондитерских в Новороссийске!</p>
                     <div class="hero-actions">
-                        <button class="hero-btn-primary" onclick="openCustomSubgroup('sub_mothers_day')">🌸 Выбрать торт для мамы (32 варианта)</button>
+                        <button class="hero-btn-primary" onclick="openCustomSubgroup('sub_newyear')">🎄 Выбрать новогодний торт (111 вариантов)</button>
                         <button class="hero-btn-secondary" onclick="filterMenu('whole_cakes', document.querySelector('.tab-btn[onclick*=\'whole_cakes\']'))">🎂 Торты в наличии сегодня</button>
                     </div>
                     <div class="hero-pills">
-                        <span class="hero-pill">💐 Нежная подпись на торте</span>
+                        <span class="hero-pill">✨ Праздничная надпись и декор</span>
                         <span class="hero-pill">📍 4 уютные кондитерские в городе</span>
-                        <span class="hero-pill">🍓 100% натуральные сливки и ягоды</span>
+                        <span class="hero-pill">❄️ 100% натуральные сливки и шоколад</span>
                     </div>
                 </div>
             </div>
@@ -1339,123 +1417,133 @@
         <h3 class="section-heading" style="margin-top: 10px;">✨ Свежие новости и новинки</h3>
         <p class="section-sub" style="margin-bottom: 10px;">Нажмите на кружочек, чтобы посмотреть свежие публикации из нашего сообщества ВКонтакте</p>
         <div class="stories-bar" id="vkStoriesBar"></div>
-        <!-- ВЫДЕЛЕННАЯ ГРУППА ТОВАРОВ КО ДНЮ МАТЕРИ -->
-        <div class="mothers-featured-box">
-            <div class="mothers-featured-header">
+        <!-- ВЫДЕЛЕННАЯ ГРУППА НОВОГОДНИХ ТОРТОВ -->
+        <div class="newyear-featured-box">
+            <svg class="ny-pine-corner ny-pine-corner--tr" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M-6 8 C30 14, 72 28, 118 52" stroke="#1E4D3B" stroke-width="4" stroke-linecap="round"/>
+                <path d="M12 10 L4 34 M26 14 L14 42 M42 18 L28 48 M58 24 L42 54 M74 30 L58 60 M90 38 L74 66 M106 46 L94 70" stroke="#245743" stroke-width="3" stroke-linecap="round"/>
+                <path d="M18 12 L34 2 M36 16 L56 6 M54 22 L76 12 M72 29 L96 20 M90 37 L114 30 M106 46 L128 42" stroke="#2D6B52" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M-4 28 C18 42, 42 64, 62 94" stroke="#1A4233" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M10 38 L-2 58 M24 50 L8 72 M38 64 L22 86 M50 78 L36 98" stroke="#245743" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M16 42 L34 38 M30 56 L50 54 M44 70 L64 70" stroke="#31755A" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="44" cy="28" r="5" fill="#D6AD42"/>
+                <circle cx="42.5" cy="26.5" r="1.5" fill="#FFF7D6"/>
+                <circle cx="80" cy="40" r="4.2" fill="#9E3B81"/>
+                <circle cx="78.8" cy="38.8" r="1.3" fill="#FFD9EE"/>
+                <circle cx="28" cy="56" r="4" fill="#D6AD42"/>
+                <circle cx="62" cy="20" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+                <circle cx="96" cy="34" r="2" fill="#FFFFFF" opacity="0.85"/>
+                <circle cx="38" cy="72" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+            </svg>
+            <div class="newyear-featured-header">
                 <div>
-                    <h3 class="section-heading">💐 Лучшие торты ко Дню Матери</h3>
-                    <p class="section-sub">Самые популярные оформления для любимых мам — внутри любая начинка и вес на ваш выбор</p>
+                    <h3 class="section-heading">🎄 Лучшие новогодние торты</h3>
+                    <p class="section-sub">Самые популярные зимние оформления для праздничного стола и подарков — внутри любая начинка и вес на ваш выбор</p>
                 </div>
-                <button class="mothers-all-btn" onclick="openCustomSubgroup('sub_mothers_day')">Смотреть все 32 варианта →</button>
+                <button class="newyear-all-btn" onclick="openCustomSubgroup('sub_newyear')">Смотреть все 111 вариантов →</button>
             </div>
             <div class="grid">
                 <div class="card">
                     <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-hit">🌸 Новинка</span>
-                        <img src="Тематические/День матери/257.jpg" alt="Торт ко Дню Матери №257" loading="lazy">
+                        <span class="badge b-hit">🎄 Хит сезона</span>
+                        <img src="Тематические/Новый год/598.jpg" alt="Новогодний торт №598" loading="lazy" onerror="this.closest('.card').style.display='none'">
                     </div>
                     <div class="card-body">
-                        <div class="card-title">Торт ко Дню Матери №257</div>
+                        <div class="card-title">Новогодний торт №598</div>
                         <div class="card-desc">Любая начинка и вес на ваш выбор</div>
                         <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Торт ко Дню Матери №257', 0, this)">Выбрать дизайн</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-hit">💐 Новинка</span>
-                        <img src="Тематические/День матери/258.jpg" alt="Торт ко Дню Матери №258" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <div class="card-title">Торт ко Дню Матери №258</div>
-                        <div class="card-desc">Любая начинка и вес на ваш выбор</div>
-                        <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Торт ко Дню Матери №258', 0, this)">Выбрать дизайн</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-gold">🌸 Новинка</span>
-                        <img src="Тематические/День матери/259.jpg" alt="Торт ко Дню Матери №259" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <div class="card-title">Торт ко Дню Матери №259</div>
-                        <div class="card-desc">Любая начинка и вес на ваш выбор</div>
-                        <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Торт ко Дню Матери №259', 0, this)">Выбрать дизайн</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-hit">❤️ Новинка</span>
-                        <img src="Тематические/День матери/260.jpg" alt="Торт ко Дню Матери №260" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <div class="card-title">Торт ко Дню Матери №260</div>
-                        <div class="card-desc">Любая начинка и вес на ваш выбор</div>
-                        <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Торт ко Дню Матери №260', 0, this)">Выбрать дизайн</button>
+                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №598', 0, this)">Выбрать дизайн</button>
                         </div>
                     </div>
                 </div>
                 <div class="card">
                     <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-hit">🌸 Хит для мамы</span>
-                        <img src="Тематические/День матери/229.jpg" alt="Торт ко Дню Матери №229" loading="lazy">
+                        <span class="badge b-gold">✨ Зимняя сказка</span>
+                        <img src="Тематические/Новый год/599.jpg" alt="Новогодний торт №599" loading="lazy" onerror="this.closest('.card').style.display='none'">
                     </div>
                     <div class="card-body">
-                        <div class="card-title">Торт ко Дню Матери №229</div>
+                        <div class="card-title">Новогодний торт №599</div>
                         <div class="card-desc">Любая начинка и вес на ваш выбор</div>
                         <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Торт ко Дню Матери №229', 0, this)">Выбрать дизайн</button>
+                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №599', 0, this)">Выбрать дизайн</button>
                         </div>
                     </div>
                 </div>
-
                 <div class="card">
                     <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-hit">🌸 К празднику</span>
-                        <img src="Тематические/День матери/242.jpg" alt="Торт ко Дню Матери №242" loading="lazy">
+                        <span class="badge b-pp">❄️ Новогодний</span>
+                        <img src="Тематические/Новый год/600.jpg" alt="Новогодний торт №600" loading="lazy" onerror="this.closest('.card').style.display='none'">
                     </div>
                     <div class="card-body">
-                        <div class="card-title">Торт ко Дню Матери №242</div>
+                        <div class="card-title">Новогодний торт №600</div>
                         <div class="card-desc">Любая начинка и вес на ваш выбор</div>
                         <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Торт ко Дню Матери №242', 0, this)">Выбрать дизайн</button>
+                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №600', 0, this)">Выбрать дизайн</button>
                         </div>
                     </div>
                 </div>
-
                 <div class="card">
                     <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-gold">💐 Нежный декор</span>
-                        <img src="Тематические/День матери/245.jpg" alt="Торт ко Дню Матери №245" loading="lazy">
+                        <span class="badge b-hit">🎁 В подарок</span>
+                        <img src="Тематические/Новый год/601.jpg" alt="Новогодний торт №601" loading="lazy" onerror="this.closest('.card').style.display='none'">
                     </div>
                     <div class="card-body">
-                        <div class="card-title">Торт ко Дню Матери №245</div>
+                        <div class="card-title">Новогодний торт №601</div>
                         <div class="card-desc">Любая начинка и вес на ваш выбор</div>
                         <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Торт ко Дню Матери №245', 0, this)">Выбрать дизайн</button>
+                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №601', 0, this)">Выбрать дизайн</button>
                         </div>
                     </div>
                 </div>
-
                 <div class="card">
                     <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-hit">❤️ Любимой маме</span>
-                        <img src="Тематические/День матери/240.jpg" alt="Торт ко Дню Матери №240" loading="lazy">
+                        <span class="badge b-plum">🎄 К столу</span>
+                        <img src="Тематические/Новый год/602.jpg" alt="Новогодний торт №602" loading="lazy" onerror="this.closest('.card').style.display='none'">
                     </div>
                     <div class="card-body">
-                        <div class="card-title">Торт ко Дню Матери №240</div>
+                        <div class="card-title">Новогодний торт №602</div>
                         <div class="card-desc">Любая начинка и вес на ваш выбор</div>
                         <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Торт ко Дню Матери №240', 0, this)">Выбрать дизайн</button>
+                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №602', 0, this)">Выбрать дизайн</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
+                        <span class="badge b-gold">✨ Праздничный</span>
+                        <img src="Тематические/Новый год/603.jpg" alt="Новогодний торт №603" loading="lazy" onerror="this.closest('.card').style.display='none'">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Новогодний торт №603</div>
+                        <div class="card-desc">Любая начинка и вес на ваш выбор</div>
+                        <div class="card-footer">
+                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №603', 0, this)">Выбрать дизайн</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
+                        <span class="badge b-hit">❄️ Зимний декор</span>
+                        <img src="Тематические/Новый год/604.jpg" alt="Новогодний торт №604" loading="lazy" onerror="this.closest('.card').style.display='none'">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Новогодний торт №604</div>
+                        <div class="card-desc">Любая начинка и вес на ваш выбор</div>
+                        <div class="card-footer">
+                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №604', 0, this)">Выбрать дизайн</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
+                        <span class="badge b-pp">🎄 Хит 2027</span>
+                        <img src="Тематические/Новый год/605.jpg" alt="Новогодний торт №605" loading="lazy" onerror="this.closest('.card').style.display='none'">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Новогодний торт №605</div>
+                        <div class="card-desc">Любая начинка и вес на ваш выбор</div>
+                        <div class="card-footer">
+                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №605', 0, this)">Выбрать дизайн</button>
                         </div>
                     </div>
                 </div>
@@ -4913,32 +5001,28 @@
             }, {passive: true});
         }
     });
-// Автоматический счетчик дней до Дня матери (последнее воскресенье ноября)
-    (function updateMothersDayCountdown() {
-        var badge = document.getElementById('mothersDaysLeft');
+// Автоматический счетчик дней до Нового года (1 января)
+    (function updateNewYearCountdown() {
+        var badge = document.getElementById('newYearDaysLeft');
         if (!badge) return;
 
         var now = new Date();
-        var year = now.getFullYear();
+        var month = now.getMonth(); // 0 = январь
+        var day = now.getDate();
 
-        function getLastSundayOfNovember(y) {
-            var d = new Date(y, 10, 30); // 30 ноября
-            d.setDate(30 - d.getDay());
-            d.setHours(23, 59, 59, 999);
-            return d;
+        // В новогодние каникулы (1–7 января) поздравляем гостей
+        if (month === 0 && day <= 7) {
+            badge.textContent = 'С Новым годом! ✨';
+            return;
         }
 
-        var target = getLastSundayOfNovember(year);
-        if (now > target) {
-            target = getLastSundayOfNovember(year + 1);
-        }
-
+        var nextYear = now.getFullYear() + 1;
         var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        var targetStart = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+        var targetStart = new Date(nextYear, 0, 1);
         var diffDays = Math.round((targetStart - todayStart) / (1000 * 60 * 60 * 24));
 
-        if (diffDays === 0) {
-            badge.textContent = 'Сегодня праздник! 💐';
+        if (diffDays === 1) {
+            badge.textContent = 'Уже завтра! 🥂';
         } else {
             var n = Math.abs(diffDays) % 100;
             var n1 = n % 10;
@@ -4948,6 +5032,69 @@
             else if (n1 === 1) word = 'день';
             badge.textContent = diffDays + ' ' + word;
         }
+    })();
+
+    // Легкий ненавязчивый снегопад (оптимизирован для ПК и смартфонов)
+    (function initGentleSnowfall() {
+        var canvas = document.getElementById('snowCanvas');
+        if (!canvas || !canvas.getContext) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            canvas.style.display = 'none';
+            return;
+        }
+
+        var ctx = canvas.getContext('2d');
+        var width = 0, height = 0;
+        var flakes = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        var count = width < 768 ? 18 : 34;
+        for (var i = 0; i < count; i++) {
+            flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 1.8 + Math.random() * 3.0,
+                speedY: 0.35 + Math.random() * 0.65,
+                driftAmp: 0.25 + Math.random() * 0.45,
+                angle: Math.random() * Math.PI * 2,
+                angleSpeed: 0.008 + Math.random() * 0.015,
+                alpha: 0.35 + Math.random() * 0.45
+            });
+        }
+
+        function draw() {
+            if (!document.hidden) {
+                ctx.clearRect(0, 0, width, height);
+                for (var i = 0; i < flakes.length; i++) {
+                    var f = flakes[i];
+                    f.angle += f.angleSpeed;
+                    f.y += f.speedY;
+                    f.x += Math.sin(f.angle) * f.driftAmp;
+
+                    if (f.y > height + 8) {
+                        f.y = -8;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 8) f.x = -8;
+                    if (f.x < -8) f.x = width + 8;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255, 255, 255, ' + f.alpha + ')';
+                    ctx.shadowColor = 'rgba(130, 175, 205, 0.55)';
+                    ctx.shadowBlur = 4;
+                    ctx.fill();
+                }
+            }
+            window.requestAnimationFrame(draw);
+        }
+        window.requestAnimationFrame(draw);
     })();
 
     // === ПОИСК ПО САЙТУ И ПРЯМЫЕ ССЫЛКИ НА КАТЕГОРИИ ===
