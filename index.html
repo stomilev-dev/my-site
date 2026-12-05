@@ -1455,7 +1455,7 @@
                     <h2>Создайте волшебное настроение за новогодним столом</h2>
                     <p>Нарядные зимние торты, воздушные меренговые рулеты, подарочные биг-батончики и наборы моти ручной работы. Выбирайте сладкие подарки для близких в наших кондитерских в Новороссийске!</p>
                     <div class="hero-actions">
-                        <button class="hero-btn-primary" onclick="openCustomSubgroup('sub_newyear')">🎄 Выбрать новогодний торт (114 вариантов)</button>
+                        <button class="hero-btn-primary" onclick="openCustomSubgroup('sub_newyear')">🎄 Выбрать новогодний торт (117 вариантов)</button>
                         <button class="hero-btn-secondary" onclick="filterMenu('whole_cakes', document.querySelector('.tab-btn[onclick*=\'whole_cakes\']'))">🎂 Торты в наличии сегодня</button>
                     </div>
                     <div class="hero-pills">
@@ -1480,9 +1480,51 @@
                     <h3 class="section-heading">🎄 Лучшие новогодние торты</h3>
                     <p class="section-sub">Самые популярные зимние оформления для праздничного стола и подарков — внутри любая начинка и вес на ваш выбор</p>
                 </div>
-                <button class="newyear-all-btn" onclick="openCustomSubgroup('sub_newyear')">Смотреть все 114 вариантов →</button>
+                <button class="newyear-all-btn" onclick="openCustomSubgroup('sub_newyear')">Смотреть все 117 вариантов →</button>
             </div>
             <div class="grid">
+                <div class="card">
+                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
+                        <span class="badge b-hit">✨ Новинка • Набор</span>
+                        <img src="Тематические/Новый год/712.jpg" alt="Шоколадный набор «Новогодние шары с шишками»" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerText='🍫';">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Шоколадный набор «Новогодние шары с шишками» ✨</div>
+                        <div class="card-desc">12 авторских конфет из белого и молочного шоколада с орехами в нарядной упаковке. Идеальный сладкий комплимент к Новому году 🎁</div>
+                        <div class="card-footer">
+                            <span class="price">950 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Шоколадный набор «Новогодние шары с шишками» (№712)', 950, this)">+ Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
+                        <span class="badge b-plum">🎄 Новинка • Подарок</span>
+                        <img src="Тематические/Новый год/713.jpg" alt="Новогодний набор с плиткой шоколада" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerText='🍫';">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Новогодний набор с плиткой шоколада — волшебный подарок к празднику! 🎄</div>
+                        <div class="card-desc">Красивый и вкусный знак внимания, который подарит тёплое новогоднее настроение близким, коллегам или друзьям.</div>
+                        <div class="card-footer">
+                            <span class="price">950 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Новогодний набор с плиткой шоколада (№713)', 950, this)">+ Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
+                        <span class="badge b-gold">🎁 Новинка</span>
+                        <img src="Тематические/Новый год/714.jpg" alt="Шоколадный набор «Новогодние шары»" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerText='🎁';">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Шоколадный набор «Новогодние шары» — сладкое настроение праздника! 🎄</div>
+                        <div class="card-desc">Отличный вариант для тёплого знака внимания коллегам, друзьям или близким к Новому году.</div>
+                        <div class="card-footer">
+                            <span class="price">750 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Шоколадный набор «Новогодние шары» (№714)', 750, this)">+ Выбрать</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="card">
                     <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
                         <span class="badge b-hit">✨ Предзаказ −10%</span>
@@ -1522,45 +1564,6 @@
                         <div class="card-footer">
                             <span class="price">750 ₽</span>
                             <button class="buy-btn" onclick="addToCart('Подарочная шкатулка «Сладкое сокровище» (№711)', 750, this)">+ Выбрать</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-plum">🎄 К столу</span>
-                        <img src="Тематические/Новый год/602.jpg" alt="Новогодний торт №602" loading="lazy" onerror="this.closest('.card').style.display='none'">
-                    </div>
-                    <div class="card-body">
-                        <div class="card-title">Новогодний торт №602</div>
-                        <div class="card-desc">Любая начинка и вес на ваш выбор</div>
-                        <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №602', 0, this)">Выбрать дизайн</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-pp">🎄 Хит 2027</span>
-                        <img src="Тематические/Новый год/605.jpg" alt="Новогодний торт №605" loading="lazy" onerror="this.closest('.card').style.display='none'">
-                    </div>
-                    <div class="card-body">
-                        <div class="card-title">Новогодний торт №605</div>
-                        <div class="card-desc">Любая начинка и вес на ваш выбор</div>
-                        <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №605', 0, this)">Выбрать дизайн</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                        <span class="badge b-gold">❄️ Зимний декор</span>
-                        <img src="Тематические/Новый год/618.jpg" alt="Новогодний торт №618" loading="lazy" onerror="this.closest('.card').style.display='none'">
-                    </div>
-                    <div class="card-body">
-                        <div class="card-title">Новогодний торт №618</div>
-                        <div class="card-desc">Любая начинка и вес на ваш выбор</div>
-                        <div class="card-footer">
-                            <button class="buy-btn" onclick="addToCart('Заказ: Новогодний торт №618', 0, this)">Выбрать дизайн</button>
                         </div>
                     </div>
                 </div>
@@ -3018,8 +3021,8 @@
             </div>
             <div class="card">
                 <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
-                    <span class="badge b-plum">Сникерс</span>
-                    <img src="Макаронс/Сникерс.jpg" alt="Макаронс Сникерс" loading="lazy" decoding="async" onerror="this.style.display='none'; this.parentElement.innerText='🍫';">
+                    <span class="badge b-plum">Новинка • Сникерс</span>
+                    <img src="Макаронс/Сникерс.jpg" alt="Макаронс Сникерс" decoding="async" onerror="this.style.display='none'; this.parentElement.innerText='🍫';">
                 </div>
                 <div class="card-body">
                     <div class="card-title">Макаронс «Сникерс»</div>
@@ -3264,7 +3267,7 @@
                 </div>
             </div>
             <div class="card" onclick="openCustomSubgroup('sub_newyear')" style="cursor: pointer;">
-                <div class="card-img"><span class="badge b-hit">114 вариантов</span><img src="Тематические/Новый год/598.jpg" alt="Новогодний торт" loading="lazy" decoding="async"></div>
+                <div class="card-img"><span class="badge b-hit">117 вариантов</span><img src="Тематические/Новый год/598.jpg" alt="Новогодний торт" loading="lazy" decoding="async"></div>
                 <div class="card-body">
                     <div class="card-title">Новый год</div>
                     <div class="card-desc">Волшебные торты для новогоднего стола.</div>
@@ -3301,6 +3304,48 @@
         <div class="custom-subgroup" id="sub_newyear">
             <h3 class="section-heading">🎄 Новогодние торты</h3>
             <div class="grid" id="newYearCakesGrid">
+                <div class="card">
+                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
+                        <span class="badge b-hit">✨ Новинка • Набор</span>
+                        <img src="Тематические/Новый год/712.jpg" alt="Шоколадный набор «Новогодние шары с шишками»" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerText='🍫';">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Шоколадный набор «Новогодние шары с шишками» ✨</div>
+                        <div class="card-desc">12 авторских конфет из белого и молочного шоколада с орехами в нарядной упаковке. Идеальный сладкий комплимент к Новому году 🎁</div>
+                        <div class="card-footer">
+                            <span class="price">950 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Шоколадный набор «Новогодние шары с шишками» (№712)', 950, this)">+ Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
+                        <span class="badge b-plum">🎄 Новинка • Подарок</span>
+                        <img src="Тематические/Новый год/713.jpg" alt="Новогодний набор с плиткой шоколада" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerText='🍫';">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Новогодний набор с плиткой шоколада — волшебный подарок к празднику! 🎄</div>
+                        <div class="card-desc">Красивый и вкусный знак внимания, который подарит тёплое новогоднее настроение близким, коллегам или друзьям.</div>
+                        <div class="card-footer">
+                            <span class="price">950 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Новогодний набор с плиткой шоколада (№713)', 950, this)">+ Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
+                        <span class="badge b-gold">🎁 Новинка</span>
+                        <img src="Тематические/Новый год/714.jpg" alt="Шоколадный набор «Новогодние шары»" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerText='🎁';">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Шоколадный набор «Новогодние шары» — сладкое настроение праздника! 🎄</div>
+                        <div class="card-desc">Отличный вариант для тёплого знака внимания коллегам, друзьям или близким к Новому году.</div>
+                        <div class="card-footer">
+                            <span class="price">750 ₽</span>
+                            <button class="buy-btn" onclick="addToCart('Шоколадный набор «Новогодние шары» (№714)', 750, this)">+ Выбрать</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="card">
                     <div class="card-img" onclick="openPhotoModal(this.querySelector('img'))">
                         <span class="badge b-hit">✨ Предзаказ −10%</span>
@@ -4574,6 +4619,7 @@
                     '</div>';
         }
         grid.insertAdjacentHTML('beforeend', html);
+        if (typeof prioritizeNewCards === 'function') prioritizeNewCards(grid.parentElement);
     }
 
     function openCustomSubgroup(subId) {
@@ -5248,8 +5294,33 @@
         }
     }
 
+    function prioritizeNewCards(scope) {
+        var grids = (scope || document).querySelectorAll('.grid');
+        for (var i = 0; i < grids.length; i++) {
+            var g = grids[i];
+            if (g.parentElement && (g.parentElement.getAttribute('data-section') === 'overview' || g.parentElement.getAttribute('data-section') === 'custom')) continue;
+            var cards = Array.prototype.slice.call(g.children);
+            var newCards = [];
+            for (var j = 0; j < cards.length; j++) {
+                var card = cards[j];
+                if (!card.classList || !card.classList.contains('card')) continue;
+                var badge = card.querySelector('.badge');
+                var badgeText = badge ? badge.textContent.toLowerCase() : '';
+                if (card.hasAttribute('data-new') || badgeText.indexOf('новинк') !== -1) {
+                    newCards.push(card);
+                }
+            }
+            if (newCards.length > 0 && newCards.length < cards.length) {
+                for (var k = newCards.length - 1; k >= 0; k--) {
+                    g.insertBefore(newCards[k], g.firstElementChild);
+                }
+            }
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
         applySnowToFrames(document);
+        prioritizeNewCards(document);
     });
 
     // === ПОИСК ПО САЙТУ И ПРЯМЫЕ ССЫЛКИ НА КАТЕГОРИИ ===
